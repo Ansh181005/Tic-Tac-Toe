@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic-Tac-Toe | Play Against Friends or AI</title>
+  <meta name="description"
+    content="An interactive Tic-Tac-Toe web app. Play against a friend or challenge the AI. Built with HTML, CSS, and JavaScript." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Animated Background -->
+  <div class="bg-anim" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Main App -->
+  <div class="app-wrapper">
+
+    <!-- Header -->
+    <header class="header">
+      <!-- <div class="logo-badge">Task — 03</div> -->
+      <h1 class="title">Tic<span class="accent">-</span>Tac<span class="accent">-</span>Toe</h1>
+      <p class="subtitle">Strategy. Skill. Victory.</p>
+    </header>
+
+    <!-- Mode Screen -->
+    <section class="screen" id="mode-screen">
+      <h2 class="screen-title">Choose Your Mode</h2>
+      <div class="mode-cards">
+        <button class="mode-card" id="btn-pvp" aria-label="Player vs Player mode">
+          <div class="mode-icon">👥</div>
+          <span class="mode-label">Player vs Player</span>
+          <span class="mode-desc">Challenge a friend locally</span>
+        </button>
+        <button class="mode-card" id="btn-ai" aria-label="Player vs AI mode">
+          <div class="mode-icon">🤖</div>
+          <span class="mode-label">Player vs AI</span>
+          <span class="mode-desc">Take on the unbeatable machine</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Game Screen -->
+    <section class="screen hidden" id="game-screen">
+      <!-- Scoreboard -->
+      <div class="scoreboard">
+        <div class="score-item" id="score-x">
+          <span class="score-mark x-mark">X</span>
+          <span class="score-name" id="name-x">Player X</span>
+          <span class="score-val" id="val-x">0</span>
+        </div>
+        <div class="score-divider">
+          <span class="score-draws" id="val-draws">0</span>
+          <span class="score-draws-label">Draws</span>
+        </div>
+        <div class="score-item" id="score-o">
+          <span class="score-mark o-mark">O</span>
+          <span class="score-name" id="name-o">Player O</span>
+          <span class="score-val" id="val-o">0</span>
+        </div>
+      </div>
+
+      <!-- Status -->
+      <div class="status-bar" id="status-bar">
+        <span class="status-indicator" id="status-indicator"></span>
+        <span id="status-text">Player X's turn</span>
+      </div>
+
+      <!-- Board -->
+      <div class="board" id="board" role="grid" aria-label="Tic-Tac-Toe board">
+        <button class="cell" id="c0" aria-label="Cell 1" data-index="0"></button>
+        <button class="cell" id="c1" aria-label="Cell 2" data-index="1"></button>
+        <button class="cell" id="c2" aria-label="Cell 3" data-index="2"></button>
+        <button class="cell" id="c3" aria-label="Cell 4" data-index="3"></button>
+        <button class="cell" id="c4" aria-label="Cell 5" data-index="4"></button>
+        <button class="cell" id="c5" aria-label="Cell 6" data-index="5"></button>
+        <button class="cell" id="c6" aria-label="Cell 7" data-index="6"></button>
+        <button class="cell" id="c7" aria-label="Cell 8" data-index="7"></button>
+        <button class="cell" id="c8" aria-label="Cell 9" data-index="8"></button>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions">
+        <button class="btn btn-secondary" id="btn-restart" aria-label="Restart game">↺ Restart</button>
+        <button class="btn btn-outline" id="btn-menu" aria-label="Back to menu">← Menu</button>
+      </div>
+    </section>
+
+    <!-- Result Overlay -->
+    <div class="overlay hidden" id="result-overlay" role="dialog" aria-modal="true" aria-label="Game result">
+      <div class="result-card">
+        <div class="result-emoji" id="result-emoji">🎉</div>
+        <h2 class="result-title" id="result-title">Player X Wins!</h2>
+        <p class="result-sub" id="result-sub">Brilliant move!</p>
+        <div class="result-actions">
+          <button class="btn btn-primary" id="btn-play-again" aria-label="Play again">Play Again</button>
+          <button class="btn btn-outline" id="btn-back-menu" aria-label="Main menu">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
